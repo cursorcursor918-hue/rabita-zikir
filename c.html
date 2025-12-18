@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>202 Gün Rabıta & Zikir • Modern v5</title>
+
+  <style>
+    :root{
+      --bg0:#050610; --bg1:#0a0f24;
+      --card: rgba(255,255,255,.06); --card2: rgba(255,255,255,.04);
+      --stroke: rgba(255,255,255,.10); --stroke2: rgba(255,255,255,.16);
+      --text:#eef2ff; --muted: rgba(238,242,255,.68); --muted2: rgba(238,242,255,.52);
+      --good:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+      --violet:#a78bfa; --cyan:#22d3ee;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 10%, rgba(167,139,250,.22), transparent 60%),
+        radial-gradient(1000px 700px at 90% 18%, rgba(34,211,238,.16), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(34,197,94,.10), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .topbar{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(5,6,16,.78), rgba(5,6,16,.55));
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar-inner{
+      max-width:1160px; margin:0 auto; padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand{display:flex; flex-direction:column; gap:2px;}
+    .brand h1{
+      margin:0; font-size:14px; letter-spacing:.2px; font-weight:900;
+      display:flex; align-items:center; gap:10px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg,var(--violet),var(--cyan));
+      box-shadow:0 0 0 4px rgba(167,139,250,.12);
+    }
+    .sub{font-size:12px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap;}
+    .pill{
+      padding:7px 10px; border-radius:999px; border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04); color:var(--muted); font-size:12px;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .pill b{color:var(--text); font-weight:800}
+    .actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end}
+    .btn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      font-weight:800; font-size:12px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: var(--stroke2);}
+    .btn:active{transform: translateY(0px);}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(167,139,250,.35), rgba(34,211,238,.22));
+      border-color: rgba(167,139,250,.35);
+    }
+    .btn.danger{
+      border-color: rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+      color: #ffd2d2;
+    }
+
+    .wrap{max-width:1160px; margin:0 auto; padding:16px;}
+    .grid{display:grid; grid-template-columns: 1.05fr .95fr; gap:14px;}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .cardHeader{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+    .title{margin:0; font-size:13px; color: rgba(238,242,255,.92); font-weight:900;}
+    .desc{margin-top:6px; font-size:12px; color:var(--muted)}
+    .divider{height:1px; background: rgba(255,255,255,.08); margin:12px 0;}
+
+    .ringWrap{display:flex; gap:12px; align-items:center;}
+    .ring{
+      width:72px; height:72px; border-radius:999px;
+      background: conic-gradient(var(--ringColor) calc(var(--p)*1%), rgba(255,255,255,.08) 0);
+      display:grid; place-items:center;
+      border:1px solid var(--stroke);
+      box-shadow:0 10px 28px rgba(0,0,0,.25);
+    }
+    .ringInner{
+      width:58px; height:58px; border-radius:999px;
+      background: rgba(5,6,16,.55);
+      border:1px solid rgba(255,255,255,.08);
+      display:grid; place-items:center;
+      font-weight:950; font-size:13px;
+    }
+
+    .sectionTitle{
+      font-size:12px; letter-spacing:.2px;
+      color: rgba(238,242,255,.92);
+      font-weight:900;
+      display:flex; align-items:center; justify-content:space-between;
+      margin:0 0 8px;
+    }
+    .sectionRight{color:var(--muted); font-weight:850; font-size:12px}
+
+    .chips{display:grid; grid-template-columns: repeat(3,1fr); gap:10px;}
+    .chips.zikir{grid-template-columns: repeat(5,1fr);}
+    @media (max-width:560px){.chips.zikir{grid-template-columns: repeat(2,1fr);}}
+    .chip{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      border-radius:16px;
+      padding:10px 10px;
+      cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      gap:8px;
+      font-size:12px;
+      color: rgba(238,242,255,.90);
+      user-select:none;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .chip:hover{transform: translateY(-1px); border-color: var(--stroke2);}
+    .chip input{accent-color: var(--good); transform: scale(1.12)}
+    .chip.done{
+      border-color: rgba(34,197,94,.45);
+      background: rgba(34,197,94,.10);
+    }
+
+    textarea{
+      width:100%; min-height:76px; resize:vertical;
+      background: rgba(5,6,16,.35);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      color:var(--text);
+      padding:10px 12px;
+      outline:none;
+    }
+
+    .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:10px;}
+    @media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+    .kpi{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      border-radius:18px;
+      padding:10px;
+    }
+    .kpi .label{font-size:11px; color:var(--muted)}
+    .kpi .value{font-size:22px; font-weight:950; margin-top:4px}
+
+    .meter{
+      height:10px;
+      background: rgba(5,6,16,.45);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .meter > div{height:100%; width:0%; transition: width .25s ease;
+      background: linear-gradient(90deg, rgba(167,139,250,.85), rgba(34,211,238,.70));
+    }
+    .meter.good > div{background: linear-gradient(90deg, rgba(34,197,94,.9), rgba(34,197,94,.55));}
+    .meter.warn > div{background: linear-gradient(90deg, rgba(245,158,11,.9), rgba(245,158,11,.55));}
+    .meter.bad  > div{background: linear-gradient(90deg, rgba(239,68,68,.9), rgba(239,68,68,.55));}
+
+    .map{
+      display:grid; grid-template-columns: repeat(20, 1fr);
+      gap:6px; margin-top:10px;
+    }
+    @media (max-width:980px){.map{grid-template-columns:repeat(10, 1fr)}}
+    @media (max-width:560px){.map{grid-template-columns:repeat(8, 1fr)}}
+    .cell{
+      height:22px; border-radius:10px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      cursor:pointer; position:relative;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .cell:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18)}
+    .cell.sel{outline:2px solid rgba(167,139,250,.85)}
+    .cell.full{background: rgba(34,197,94,.16); border-color: rgba(34,197,94,.45)}
+    .cell.part{background: rgba(245,158,11,.16); border-color: rgba(245,158,11,.45)}
+    .cell.empty{background: rgba(239,68,68,.10); border-color: rgba(239,68,68,.30)}
+    .tip{
+      position:absolute; left:50%; top:-30px; transform: translateX(-50%);
+      padding:4px 8px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(5,6,16,.88);
+      color: var(--muted); font-size:11px; white-space:nowrap;
+      display:none; pointer-events:none;
+    }
+    .cell:hover .tip{display:block}
+
+    .footerActions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+
+    .reward{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .rewardLeft .big{font-size:18px; font-weight:950;}
+    .rewardLeft .small{font-size:12px; color:var(--muted); margin-top:4px;}
+    .rewardRight{display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:flex-end;}
+
+    .tag{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      color: rgba(238,242,255,.90);
+      font-weight:900;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .tag.ok{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10)}
+    .tag.warn{border-color: rgba(245,158,11,.35); background: rgba(245,158,11,.10)}
+    .tag.bad{border-color: rgba(239,68,68,.30); background: rgba(239,68,68,.10)}
+
+    /* Single badge area + tabs */
+    .tabs{
+      display:inline-flex;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      border-radius:999px;
+      padding:4px;
+      gap:4px;
+    }
+    .tab{
+      border:none;
+      background: transparent;
+      color: rgba(238,242,255,.78);
+      font-weight:900;
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+    .tab.active{
+      background: rgba(167,139,250,.18);
+      color: rgba(238,242,255,.95);
+      border:1px solid rgba(167,139,250,.35);
+    }
+
+    .badgeRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .badge{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:12px;
+      color: rgba(238,242,255,.90);
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:900;
+    }
+    .badge.locked{opacity:.55}
+    .badge.unlocked{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.10);}
+
+    .settings{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius:18px;
+      padding:12px;
+      margin-top:10px;
+    }
+    .field{display:flex; flex-direction:column; gap:6px}
+    .field label{font-size:11px; color:var(--muted)}
+    .field input[type="date"]{
+      background: rgba(5,6,16,.35);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--text);
+      border-radius:14px;
+      padding:9px 10px;
+      outline:none;
+    }
+
+    .toast{
+      position: fixed; right: 16px; bottom: 16px; max-width: 420px;
+      padding: 12px 14px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(5,6,16,.82);
+      color: rgba(238,242,255,.92);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+      display:none; z-index: 50;
+    }
+    .toast b{color: var(--text)}
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1><span class="dot"></span> 202 Gün Rabıta & Zikir</h1>
+      <div class="sub">
+        <span class="pill" id="pillToday">Bugün: <b>-</b></span>
+        <span class="pill" id="pillDay">Gün <b>-</b>/202</span>
+        <span class="pill" id="pillStatus">Durum: <b>-</b></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="btnMarkAll">Bugünü Tamamla</button>
+      <button class="btn" id="btnGoToday">Bugüne Git</button>
+      <button class="btn danger" id="btnReset">Sıfırla</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="grid">
+
+    <!-- LEFT -->
+    <div class="card" id="dailyCard">
+      <div class="cardHeader">
+        <div class="ringWrap">
+          <div class="ring" id="dayRing" style="--p:0; --ringColor: rgba(245,158,11,.9);">
+            <div class="ringInner" id="dayRingText">%0</div>
+          </div>
+          <div>
+            <div class="title">Günlük Yönetim</div>
+            <div class="desc" id="dateLine">-</div>
+          </div>
+        </div>
+        <span class="pill" id="pillSelected">Gün -</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <span>🧘‍♂️ Rabıta • 30 dk</span>
+        <span class="sectionRight">3×10 dk</span>
+      </div>
+      <div class="chips" id="rabitaChips"></div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <span>📿 Zikir • 10.000</span>
+        <span class="sectionRight">10 parça (1000)</span>
+      </div>
+      <div class="chips zikir" id="zikirChips"></div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <span>Günlük Not</span>
+        <span class="sectionRight muted2">Yerel kayıt + Export (JSON)</span>
+      </div>
+      <textarea id="note" placeholder="Kısa not… (isteğe bağlı)"></textarea>
+
+      <div class="footerActions">
+        <button class="btn" id="btnPrev">← Önceki</button>
+        <button class="btn" id="btnNext">Sonraki →</button>
+        <button class="btn" id="btnExport">Dışa Aktar (JSON)</button>
+        <button class="btn" id="btnImport">İçe Aktar (JSON)</button>
+        <input id="file" type="file" accept="application/json" style="display:none" />
+      </div>
+
+      <div class="settings">
+        <div class="field">
+          <label>Başlangıç Tarihi (gün-1)</label>
+          <input type="date" id="startDateInput" />
+        </div>
+        <button class="btn" id="btnSaveStart">Başlangıcı Kaydet</button>
+        <span class="pill">Saat: Yerel (TR)</span>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="card">
+      <div class="cardHeader">
+        <div>
+          <div class="title">Motivasyon • Harita • Rozetler</div>
+          <div class="desc">Rozet modu: Toplam veya Streak (sekmeden seç)</div>
+        </div>
+        <div class="ringWrap">
+          <div class="ring" id="overallRing" style="--p:0; --ringColor: rgba(167,139,250,.9);">
+            <div class="ringInner" id="overallRingText">%0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="reward">
+        <div class="rewardLeft">
+          <div class="big" id="rewardTitle">-</div>
+          <div class="small" id="rewardDesc">-</div>
+        </div>
+        <div class="rewardRight">
+          <span class="tag" id="tagTotal">✅ Toplam Tam: 0</span>
+          <span class="tag" id="tagStreak">🔥 Streak: 0</span>
+          <span class="tag" id="tagState">Durum</span>
+        </div>
+      </div>
+
+      <!-- ✅ MAP moved up -->
+      <div class="divider"></div>
+      <div class="sectionTitle">
+        <span>202 Gün Haritası</span>
+        <span class="sectionRight muted2">Tıkla → gün yukarı gelsin</span>
+      </div>
+      <div class="map" id="map"></div>
+
+      <!-- ✅ Single badge area with tabs -->
+      <div class="divider"></div>
+      <div class="sectionTitle">
+        <span>Rozetler</span>
+        <span class="sectionRight">
+          <span class="tabs">
+            <button class="tab active" id="tabTotal">Toplam</button>
+            <button class="tab" id="tabStreak">Streak</button>
+          </span>
+        </span>
+      </div>
+      <div class="desc" id="badgeHint" style="margin-top:-2px">-</div>
+      <div class="badgeRow" id="badgeRow"></div>
+
+      <div class="divider"></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="label">Tam Gün</div><div class="value" id="kFull">0</div></div>
+        <div class="kpi"><div class="label">Kısmi</div><div class="value" id="kPart">0</div></div>
+        <div class="kpi"><div class="label">Boş</div><div class="value" id="kEmpty">0</div></div>
+        <div class="kpi"><div class="label">Kalan (Tam Gün)</div><div class="value" id="kLeft">0</div></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <span>Toplam Tamamlanma</span>
+        <span class="sectionRight" id="overallText">-%</span>
+      </div>
+      <div class="meter" id="overallMeter"><div></div></div>
+
+      <div class="divider"></div>
+
+      <div class="sectionTitle">
+        <span>Seçili Gün Tamamlanma</span>
+        <span class="sectionRight" id="dayMeterText">-%</span>
+      </div>
+      <div class="meter" id="dayMeter"><div></div></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const TOTAL = 202;
+  const KEY = "rabita_zikir_202_modern_v5";
+  const $ = (id) => document.getElementById(id);
+
+  const BADGES = [
+    {d:3,  name:"3 Gün",  icon:"🌱"},
+    {d:7,  name:"7 Gün",  icon:"🔥"},
+    {d:14, name:"14 Gün", icon:"🌿"},
+    {d:30, name:"30 Gün", icon:"🏅"},
+    {d:50, name:"50 Gün", icon:"⭐"},
+    {d:100,name:"100 Gün",icon:"👑"},
+    {d:202,name:"202 Gün",icon:"🏁"},
+  ];
+
+  let badgeMode = "total"; // "total" | "streak"
+
+  function localISODate(d = new Date()){
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  }
+  function todayISO(){ return localISODate(new Date()); }
+
+  function addDays(iso, n){
+    const [y,m,d] = iso.split("-").map(Number);
+    const dt = new Date(y, m-1, d);
+    dt.setDate(dt.getDate()+n);
+    return localISODate(dt);
+  }
+  function daysBetween(aIso, bIso){
+    const [ay,am,ad] = aIso.split("-").map(Number);
+    const [by,bm,bd] = bIso.split("-").map(Number);
+    const a = new Date(ay, am-1, ad);
+    const b = new Date(by, bm-1, bd);
+    return Math.round((b - a) / (24*3600*1000));
+  }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+
+  function migrate(days){
+    return Array.from({length: TOTAL}, (_,i) => days?.[i] ?? ({
+      rabita: [false,false,false],
+      zikirParts: Array.from({length:10}, () => false),
+      note: ""
+    }));
+  }
+
+  const state = load() ?? {
+    startDate: todayISO(),
+    selectedIndex: 0,
+    days: migrate(null),
+    lastUnlockTotal: null,
+    lastUnlockStreak: null
+  };
+  state.days = migrate(state.days);
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){ return null; }
+  }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+  function day(){ return state.days[state.selectedIndex]; }
+
+  function completion(d){
+    const r = d.rabita.filter(Boolean).length;
+    const z = d.zikirParts.filter(Boolean).length;
+    return (r+z)/13;
+  }
+  function status(d){
+    const c = completion(d);
+    if(c === 1) return "full";
+    if(c === 0) return "empty";
+    return "part";
+  }
+
+  function toneForPct(p){
+    if(p >= 100) return "rgba(34,197,94,.92)";
+    if(p <= 0) return "rgba(239,68,68,.92)";
+    return "rgba(245,158,11,.92)";
+  }
+  function meterClass(pct){
+    if(pct >= 100) return "good";
+    if(pct <= 0) return "bad";
+    return "warn";
+  }
+  function setRing(el, textEl, pct, tone){
+    el.style.setProperty("--p", pct.toFixed(0));
+    el.style.setProperty("--ringColor", tone);
+    textEl.textContent = `%${pct.toFixed(0)}`;
+  }
+
+  function calcTotalFull(){ return state.days.filter(d => status(d) === "full").length; }
+  function calcStreak(){
+    const todayIdx = clamp(daysBetween(state.startDate, todayISO()), 0, TOTAL-1);
+    let s = 0;
+    for(let i=todayIdx; i>=0; i--){
+      if(status(state.days[i]) === "full") s++;
+      else break;
+    }
+    return s;
+  }
+
+  function nextBadgeText(value){
+    const next = BADGES.find(b => value < b.d);
+    if(!next) return "Hepsi tamam ✅";
+    return `Sıradaki: ${next.icon} ${next.name} • ${next.d - value} kaldı`;
+  }
+
+  function toast(msg){
+    const t = $("toast");
+    t.innerHTML = msg;
+    t.style.display = "block";
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(()=>{ t.style.display="none"; }, 2200);
+  }
+
+  function maybeUnlock(mode, value){
+    const key = mode === "total" ? "lastUnlockTotal" : "lastUnlockStreak";
+    const unlocked = BADGES.filter(b => value >= b.d).sort((a,b)=>b.d-a.d)[0];
+    if(!unlocked) return;
+    if(state[key] !== unlocked.d){
+      state[key] = unlocked.d;
+      save();
+      toast(`🎉 <b>${mode==="total"?"Toplam":"Streak"}:</b> ${unlocked.icon} ${unlocked.name}`);
+    }
+  }
+
+  function renderBadges(value){
+    $("badgeRow").innerHTML = "";
+    BADGES.forEach(b=>{
+      const div = document.createElement("div");
+      div.className = "badge " + (value >= b.d ? "unlocked":"locked");
+      div.textContent = `${b.icon} ${b.name}`;
+      $("badgeRow").appendChild(div);
+    });
+  }
+
+  function scrollToDaily(){
+    $("dailyCard").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function renderHeader(){
+    const today = todayISO();
+    const idx = state.selectedIndex + 1;
+    const iso = addDays(state.startDate, state.selectedIndex);
+    const st = status(day());
+    const stText = st === "full" ? "Tamamlandı" : (st==="part" ? "Kısmi" : "Boş");
+
+    $("pillToday").innerHTML = `Bugün: <b>${today}</b>`;
+    $("pillDay").innerHTML = `Gün <b>${idx}</b>/202`;
+    $("pillStatus").innerHTML = `Durum: <b>${stText}</b>`;
+    $("pillSelected").textContent = `Gün ${idx} • ${iso}`;
+    $("dateLine").textContent = `Başlangıç: ${state.startDate} • Seçili gün: ${iso}`;
+    $("startDateInput").value = state.startDate;
+  }
+
+  function renderDaily(){
+    const pct = Math.round(completion(day())*100);
+    setRing($("dayRing"), $("dayRingText"), pct, toneForPct(pct));
+
+    $("rabitaChips").innerHTML = "";
+    day().rabita.forEach((v,i)=>{
+      const div = document.createElement("div");
+      div.className = "chip" + (v ? " done":"");
+      div.innerHTML = `<input type="checkbox" ${v?"checked":""} /><span>${i+1}. 10 dk</span>`;
+      div.onclick = () => { day().rabita[i] = !day().rabita[i]; save(); render(); };
+      $("rabitaChips").appendChild(div);
+    });
+
+    $("zikirChips").innerHTML = "";
+    day().zikirParts.forEach((v,i)=>{
+      const div = document.createElement("div");
+      div.className = "chip" + (v ? " done":"");
+      div.innerHTML = `<input type="checkbox" ${v?"checked":""} /><span>${i+1}. 1000</span>`;
+      div.onclick = () => { day().zikirParts[i] = !day().zikirParts[i]; save(); render(); };
+      $("zikirChips").appendChild(div);
+    });
+
+    $("note").value = day().note ?? "";
+
+    $("dayMeterText").textContent = `%${pct}`;
+    $("dayMeter").className = "meter " + meterClass(pct);
+    $("dayMeter").firstElementChild.style.width = pct + "%";
+  }
+
+  function renderRight(){
+    let full=0, part=0, empty=0;
+    state.days.forEach(d=>{
+      const s = status(d);
+      if(s==="full") full++;
+      else if(s==="part") part++;
+      else empty++;
+    });
+
+    $("kFull").textContent = full;
+    $("kPart").textContent = part;
+    $("kEmpty").textContent = empty;
+    $("kLeft").textContent = TOTAL - full;
+
+    const totalFull = calcTotalFull();
+    const streak = calcStreak();
+
+    $("tagTotal").textContent = `✅ Toplam Tam: ${totalFull}`;
+    $("tagStreak").textContent = `🔥 Streak: ${streak}`;
+
+    const todayIdx = clamp(daysBetween(state.startDate, todayISO()), 0, TOTAL-1);
+    const s = status(state.days[todayIdx]);
+    const tag = $("tagState");
+    if(s === "full"){ tag.className = "tag ok"; tag.textContent = "✅ Bugün: Tam"; }
+    else if(s === "part"){ tag.className = "tag warn"; tag.textContent = "🟡 Bugün: Kısmi"; }
+    else { tag.className = "tag bad"; tag.textContent = "🔴 Bugün: Boş"; }
+
+    // Reward copy
+    $("rewardTitle").textContent =
+      totalFull === 0 ? "Bugün bir adım at" :
+      totalFull < 7 ? "İyi gidiyorsun" :
+      totalFull < 30 ? "İstikrar güç veriyor" :
+      totalFull < 100 ? "Süper birikim" : "Çok güçlü disiplin";
+    $("rewardDesc").textContent = "Haritadan bir gün seç → üstte düzenle. Rozet modunu sekmeden değiştir.";
+
+    // overall %
+    const sum = state.days.reduce((acc,d)=>acc + completion(d), 0);
+    const pct = (sum / TOTAL) * 100;
+    const pctRound = Math.round(pct);
+
+    $("overallText").textContent = `%${pctRound}`;
+    $("overallMeter").className = "meter " + (pctRound>=70 ? "good" : (pctRound<=10 ? "bad" : "warn"));
+    $("overallMeter").firstElementChild.style.width = pctRound + "%";
+    setRing($("overallRing"), $("overallRingText"), pctRound, "rgba(167,139,250,.92)");
+
+    // map
+    $("map").innerHTML = "";
+    for(let i=0;i<TOTAL;i++){
+      const d = state.days[i];
+      const st = status(d);
+      const iso = addDays(state.startDate, i);
+      const cell = document.createElement("div");
+      cell.className = "cell " + st + (i===state.selectedIndex ? " sel":"");
+      cell.innerHTML = `<div class="tip">Gün ${i+1} • ${iso}</div>`;
+      cell.onclick = () => {
+        state.selectedIndex = i;
+        save();
+        render();
+        scrollToDaily(); // ✅ click -> up
+      };
+      $("map").appendChild(cell);
+    }
+
+    // badges (single)
+    const value = badgeMode === "total" ? totalFull : streak;
+    $("badgeHint").textContent = badgeMode === "total"
+      ? `${nextBadgeText(totalFull)} (Toplam Tam Gün)`
+      : `${nextBadgeText(streak)} (Ardışık Tam Gün)`;
+
+    renderBadges(value);
+    maybeUnlock(badgeMode, value);
+  }
+
+  function render(){
+    renderHeader();
+    renderDaily();
+    renderRight();
+  }
+
+  function goToday(){
+    const diff = daysBetween(state.startDate, todayISO());
+    state.selectedIndex = clamp(diff, 0, TOTAL-1);
+    save(); render();
+  }
+
+  // Tabs
+  function setMode(m){
+    badgeMode = m;
+    $("tabTotal").classList.toggle("active", m==="total");
+    $("tabStreak").classList.toggle("active", m==="streak");
+    renderRight();
+  }
+  $("tabTotal").onclick = () => setMode("total");
+  $("tabStreak").onclick = () => setMode("streak");
+
+  // Buttons
+  $("btnPrev").onclick = () => { state.selectedIndex = clamp(state.selectedIndex-1,0,TOTAL-1); save(); render(); };
+  $("btnNext").onclick = () => { state.selectedIndex = clamp(state.selectedIndex+1,0,TOTAL-1); save(); render(); };
+  $("btnGoToday").onclick = () => goToday();
+
+  $("btnMarkAll").onclick = () => {
+    day().rabita = [true,true,true];
+    day().zikirParts = Array.from({length:10}, ()=>true);
+    save(); render();
+    toast("✅ <b>Bugün tamamlandı.</b> Allah kabul etsin.");
+  };
+
+  $("btnReset").onclick = () => {
+    if(confirm("Tüm veriler silinecek. Emin misin?")){
+      localStorage.removeItem(KEY);
+      location.reload();
+    }
+  };
+
+  $("note").addEventListener("input", () => { day().note = $("note").value ?? ""; save(); });
+
+  $("btnSaveStart").onclick = () => {
+    const v = $("startDateInput").value;
+    if(!v){ alert("Başlangıç tarihi seç."); return; }
+    state.startDate = v;
+    goToday();
+    toast("🗓️ <b>Başlangıç tarihi güncellendi.</b>");
+  };
+
+  // Export / Import
+  $("btnExport").onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rabita-zikir-202.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast("💾 <b>Yedek alındı.</b>");
+  };
+  $("btnImport").onclick = () => $("file").click();
+  $("file").addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if(!f) return;
+    try{
+      const txt = await f.text();
+      const obj = JSON.parse(txt);
+      if(!obj?.days || !Array.isArray(obj.days)){
+        alert("Dosya formatı beklenen gibi değil."); return;
+      }
+      obj.days = migrate(obj.days);
+      obj.selectedIndex = clamp(obj.selectedIndex ?? 0, 0, TOTAL-1);
+      obj.startDate = obj.startDate ?? todayISO();
+      obj.lastUnlockTotal = obj.lastUnlockTotal ?? null;
+      obj.lastUnlockStreak = obj.lastUnlockStreak ?? null;
+      localStorage.setItem(KEY, JSON.stringify(obj));
+      location.reload();
+    }catch(err){
+      alert("İçe aktarım hatası: " + err);
+    }
+  });
+
+  // init
+  if(state.selectedIndex === 0) goToday();
+  else render();
+})();
+</script>
+</body>
+</html>
